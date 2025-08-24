@@ -66,20 +66,20 @@ export default function Home() {
   }
 
   return (
-    <main className="container mx-auto p-4 md:p-8 flex flex-col items-center min-h-screen bg-background">
-      <header className="flex flex-col items-center text-center mb-8 animate-in fade-in slide-in-from-top-4 duration-1000">
-        <ChefHat className="h-16 w-16 text-primary mb-2" />
-        <h1 className="text-4xl md:text-5xl font-bold font-headline text-foreground">
+    <main className="container mx-auto p-4 md:p-8 flex flex-col items-center">
+      <header className="flex flex-col items-center text-center my-12 animate-in fade-in slide-in-from-top-4 duration-1000">
+        <ChefHat className="h-20 w-20 text-primary mb-4" />
+        <h1 className="text-5xl md:text-6xl font-bold text-foreground">
           Fridge Feast
         </h1>
-        <p className="text-muted-foreground mt-2 max-w-md">
+        <p className="text-muted-foreground mt-4 text-lg max-w-2xl">
           Tell us what's in your fridge, and we'll whip up some delicious recipe ideas for you!
         </p>
       </header>
 
-      <Card className="w-full max-w-2xl shadow-lg animate-in fade-in slide-in-from-top-8 duration-1000 delay-200">
+      <Card className="w-full max-w-2xl shadow-lg rounded-xl animate-in fade-in slide-in-from-top-8 duration-1000 delay-200">
         <CardHeader>
-          <CardTitle className="flex items-center"><Utensils className="mr-2 h-5 w-5" /> Your Ingredients</CardTitle>
+          <CardTitle className="flex items-center text-2xl"><Utensils className="mr-2 h-6 w-6" /> Your Ingredients</CardTitle>
           <CardDescription>
             List the ingredients you have, separated by commas.
           </CardDescription>
@@ -95,8 +95,8 @@ export default function Home() {
                     <FormControl>
                       <Textarea
                         placeholder="e.g., chicken breast, broccoli, garlic, olive oil"
-                        className="resize-none"
-                        rows={4}
+                        className="resize-none rounded-lg"
+                        rows={5}
                         {...field}
                       />
                     </FormControl>
@@ -104,7 +104,7 @@ export default function Home() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground" disabled={isLoading}>
+              <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg" disabled={isLoading}>
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -119,24 +119,21 @@ export default function Home() {
         </CardContent>
       </Card>
 
-      <div className="w-full max-w-3xl mt-12 animate-in fade-in slide-in-from-top-12 duration-1000 delay-300">
+      <div className="w-full max-w-4xl mt-16 mb-16 animate-in fade-in slide-in-from-top-12 duration-1000 delay-300">
         <Tabs defaultValue="suggestions" className="w-full">
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="suggestions">AI Suggestions</TabsTrigger>
-            <TabsTrigger value="saved">
+          <TabsList className="grid w-full grid-cols-2 rounded-lg">
+            <TabsTrigger value="suggestions" className="rounded-md">AI Suggestions</TabsTrigger>
+            <TabsTrigger value="saved" className="rounded-md">
               <BookHeart className="mr-2 h-4 w-4" />
               Saved Recipes
             </TabsTrigger>
           </TabsList>
-          <TabsContent value="suggestions" className="mt-6">
-            <div className="space-y-4">
-              {isLoading && (
-                <>
-                  <Skeleton className="h-24 w-full rounded-lg" />
-                  <Skeleton className="h-24 w-full rounded-lg" />
-                  <Skeleton className="h-24 w-full rounded-lg" />
-                </>
-              )}
+          <TabsContent value="suggestions" className="mt-8">
+            <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
+              {isLoading &&
+                Array.from({ length: 4 }).map((_, i) => (
+                  <Skeleton key={i} className="h-28 w-full rounded-xl" />
+                ))}
               {!isLoading && suggestions.length > 0 &&
                 suggestions.map((recipe) => (
                   <RecipeCard
@@ -148,14 +145,14 @@ export default function Home() {
                   />
                 ))}
               {!isLoading && suggestions.length === 0 && (
-                 <div className="text-center text-muted-foreground py-10">
-                    <p>Your recipe suggestions will appear here.</p>
+                 <div className="text-center text-muted-foreground py-16 col-span-full">
+                    <p className="text-lg">Your recipe suggestions will appear here.</p>
                  </div>
               )}
             </div>
           </TabsContent>
-          <TabsContent value="saved" className="mt-6">
-             <div className="space-y-4">
+          <TabsContent value="saved" className="mt-8">
+             <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
               {isLoaded && savedRecipes.length > 0 ? (
                 savedRecipes.map((recipe) => (
                   <RecipeCard
@@ -167,9 +164,9 @@ export default function Home() {
                   />
                 ))
               ) : (
-                <div className="text-center text-muted-foreground py-10">
-                  <p>You haven't saved any recipes yet.</p>
-                  {!isLoaded && <p className="text-sm">Loading...</p>}
+                <div className="text-center text-muted-foreground py-16 col-span-full">
+                  <p className="text-lg">You haven't saved any recipes yet.</p>
+                  {!isLoaded && <p className="text-sm mt-2">Loading...</p>}
                 </div>
               )}
             </div>

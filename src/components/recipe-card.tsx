@@ -24,11 +24,11 @@ interface RecipeCardProps {
 
 export function RecipeCard({ recipe, isSaved, onSave, onRemove }: RecipeCardProps) {
   return (
-    <Card className="w-full overflow-hidden shadow-md transition-all hover:shadow-lg animate-in fade-in duration-500">
+    <Card className="w-full overflow-hidden shadow-md transition-all hover:shadow-lg animate-in fade-in duration-500 rounded-xl">
       <Accordion type="single" collapsible>
         <AccordionItem value={recipe.name} className="border-b-0">
           <div className="flex items-center p-4">
-            <AccordionTrigger className="flex-1 text-lg font-headline font-semibold hover:no-underline p-0 pr-2 text-left justify-start">
+            <AccordionTrigger className="flex-1 text-lg font-semibold hover:no-underline p-0 pr-4 text-left justify-start">
               {recipe.name}
             </AccordionTrigger>
             <div className="flex items-center space-x-1" onClick={(e) => e.stopPropagation()}>
@@ -39,11 +39,11 @@ export function RecipeCard({ recipe, isSaved, onSave, onRemove }: RecipeCardProp
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="rounded-full w-9 h-9"
+                      className="rounded-full w-10 h-10"
                       onClick={() => (isSaved ? onRemove(recipe.name) : onSave(recipe))}
                       aria-label={isSaved ? 'Unsave recipe' : 'Save recipe'}
                     >
-                      <Heart className={`h-5 w-5 transition-colors ${isSaved ? 'text-primary fill-primary' : 'text-muted-foreground'}`} />
+                      <Heart className={`h-5 w-5 transition-colors ${isSaved ? 'text-red-500 fill-red-500' : 'text-muted-foreground'}`} />
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent>
