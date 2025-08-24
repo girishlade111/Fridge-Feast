@@ -17,7 +17,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full">
+    <html lang="en" className="h-full" suppressHydrationWarning>
       <body className={`${inter.className} antialiased h-full flex flex-col`}>
         <div className="flex-grow">{children}</div>
         <footer className="bg-secondary text-secondary-foreground py-8">
