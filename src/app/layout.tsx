@@ -16,14 +16,15 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const currentYear = new Date().getFullYear();
   return (
     <html lang="en" className="h-full" suppressHydrationWarning>
-      <body className={`${inter.className} antialiased h-full flex flex-col`}>
+      <body className={`${inter.className} antialiased h-full flex flex-col`} suppressHydrationWarning>
         <div className="flex-grow">{children}</div>
         <footer className="bg-secondary text-secondary-foreground py-8">
           <div className="container mx-auto px-4 md:px-8 flex flex-col md:flex-row justify-between items-center">
             <p className="text-center md:text-left mb-4 md:mb-0">
-              © {new Date().getFullYear()} Fridge Feast. All rights reserved.
+              © {currentYear} Fridge Feast. All rights reserved.
             </p>
             <div className="flex space-x-4">
               <a href="https://www.instagram.com/girish_lade_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
