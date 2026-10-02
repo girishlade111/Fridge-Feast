@@ -1,48 +1,63 @@
 # Fridge Feast 🍳
 
-Welcome to **Fridge Feast**! This application helps you discover delicious recipes based on the ingredients you already have in your fridge. Say goodbye to food waste and hello to culinary creativity!
+Fridge Feast helps you discover delicious recipes based on the ingredients you already have in your fridge. Say goodbye to food waste and hello to culinary creativity — an AI chef suggests recipes and scores their nutritional health.
 
-## ✨ Features
+## Features
 
-*   **AI-Powered Recipe Suggestions**: Enter the ingredients you have, and our AI chef will generate a list of recipe ideas for you.
-*   **Detailed Instructions**: Each recipe comes with step-by-step instructions to guide you through the cooking process.
-*   **Health Analysis**: Get a nutritional overview and a health score for each recipe, powered by AI.
-*   **Save Your Favorites**: Keep track of the recipes you love by saving them to your personal collection.
-*   **Responsive Design**: Enjoy a seamless experience on both desktop and mobile devices.
-*   **Modern & Minimalistic UI**: A clean and intuitive interface that makes finding recipes a breeze.
+- **AI-Powered Recipe Suggestions** — enter your available ingredients and get recipe ideas from an AI chef.
+- **Step-by-Step Instructions** — each recipe ships with detailed cooking instructions.
+- **Health Analysis** — AI-generated nutritional overview and health score per recipe.
+- **Save Your Favorites** — keep a personal collection of recipes you love.
+- **Responsive Design** — seamless on desktop and mobile.
+- **Modern Minimalist UI** — clean, intuitive interface.
 
-## 🚀 Getting Started
+## Tech Stack
 
-To get the application running locally, follow these steps:
+- **Framework:** Next.js 15 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS with shadcn/ui
+- **AI:** Google Genkit (`@genkit-ai/googleai`) — recipe suggestion + health analysis flows
+- **Icons:** Lucide React
+- **Hosting config:** `apphosting.yaml` (Firebase App Hosting)
 
-1.  **Install dependencies**:
-    ```bash
-    npm install
-    ```
+## Project Structure
 
-2.  **Run the development server**:
-    ```bash
-    npm run dev
-    ```
+```
+src/
+  app/          # Next.js App Router pages
+  ai/flows/     # Genkit AI flows (generate-recipe-suggestions, analyze-recipe-health) — server actions
+  components/   # UI components
+  hooks/        # React hooks
+  lib/          # Utilities
+docs/
+  blueprint.md  # Product blueprint
+```
 
-3.  Open [http://localhost:9002](http://localhost:9002) with your browser to see the result.
+## Quick Start
 
-## 💻 How to Use
+```bash
+npm install
+npm run dev        # http://localhost:9002
+```
 
-1.  **Enter Ingredients**: On the homepage, you'll find a text area. List the ingredients you have in your fridge, separated by commas.
-2.  **Generate Recipes**: Click the "Generate Recipes" button. The AI will process your ingredients and suggest a few recipes.
-3.  **Explore Suggestions**: The suggested recipes will appear below the input form. Click on any recipe to expand it and view the detailed instructions.
-4.  **Analyze Health**: For each recipe, you can click the "Analyze" button to get a health analysis and score.
-5.  **Save Recipes**: If you like a recipe, click the heart icon to save it. You can find all your saved recipes in the "Saved Recipes" tab.
+For AI features, set your Google AI credentials in a `.env` file:
 
-## 🎨 Tech Stack
+```bash
+GOOGLE_GENAI_API_KEY=your-key-here
+```
 
-*   **Framework**: [Next.js](https://nextjs.org/)
-*   **AI**: [Google's Gemini model via Genkit](https://firebase.google.com/docs/genkit)
-*   **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-*   **UI Components**: [ShadCN](https://ui.shadcn.com/)
-*   **Icons**: [Lucide React](https://lucide.dev/guide/packages/lucide-react)
+Run `npm run genkit:dev` alongside the dev server to serve the AI flows.
 
----
+## Environment Variables
 
-Built with ❤️ by the Firebase Studio team.
+| Variable              | Required | Description                                  |
+|-----------------------|----------|----------------------------------------------|
+| `GOOGLE_GENAI_API_KEY`| Yes (for AI features) | Google AI API key used by Genkit flows |
+
+## Deploy Notes
+
+The app uses Next.js server actions (`src/ai/flows/*`), so it needs a Node.js runtime — deploy to Netlify, Vercel, or Firebase App Hosting. Static export is not supported because of the server-side AI flows.
+
+## Built by Girish Lade
+
+Crafted by [Girish Lade](https://ladestack.in) — explore more free tools and projects at [ladestack.in](https://ladestack.in).
